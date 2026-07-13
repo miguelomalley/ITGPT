@@ -931,6 +931,8 @@ def train_onset(
     start_epoch = 1
     best_score = -1.0
     best_f1 = -1.0
+    if use_early_stopping:
+        es_counter = 0
 
     if load_checkpoint and os.path.exists(best_ckpt):
         ckpt = torch.load(best_ckpt, map_location=device, weights_only=False)
@@ -1075,9 +1077,11 @@ def train_onset(
             scheduler.step(val_metrics["pr_auc"])
 
         current_score = val_metrics["pr_auc"]
+        es_counter += 1
 
         if current_score is not None and current_score > best_score:
             best_score = current_score
+            es_counter = 0
 
             torch.save(
                 {
@@ -1096,6 +1100,7 @@ def train_onset(
             print(f"  --> Best model saved ({checkpoint_metric}: {best_score:.4f})")
         if val_metrics["f1"] is not None and val_metrics["f1"] > best_f1:
             best_f1 = val_metrics["f1"]
+            es_counter = 0
 
             torch.save(
                 {
@@ -1112,6 +1117,9 @@ def train_onset(
             )
 
             print(f"  --> Best model saved (val_f1: {best_f1:.4f})")
+        if use_early_stopping and es_counter >= patience:
+            print("  --> Early stopping reached. Training completed.")
+            break
 
     torch.save(model.state_dict(), os.path.join(model_dir, f"{model_name}_final.pt"))
 

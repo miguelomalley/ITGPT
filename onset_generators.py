@@ -1,4 +1,4 @@
-import gc, json, os, pickle, queue, random, threading
+import json, os, pickle, queue, random, threading
 
 import numpy as np
 from tqdm import tqdm
@@ -155,7 +155,6 @@ def generatorify_from_fp_list_onset(dataset_fp_list, enc_dict,
                 else:
                     yield features[start:end], bpm_val, diff, enc
 
-            gc.collect()
 
     # Wrap with a prefetch queue
     def _threaded():

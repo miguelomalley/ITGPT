@@ -1,9 +1,7 @@
 """
 Chart generation script for DDR/ITG.
 
-Phase 1 (onset)   — For each difficulty, the OnsetModel encodes the full beat
-                    sequence, then autoregressively decodes per-beat step placements,
-                    cross-attending to the encoder at every step.
+Phase 1 (onset)   — For each difficulty, the OnsetModel computes step placements through hierarchical attention
 Phase 2 (symbolic) — For each difficulty, the SymModel autoregressively selects
                     the specific arrow combination for each placed step, conditioned
                     on the surrounding audio and beat-timing context.
@@ -141,7 +139,7 @@ def generate_charts(
 
         print(f"\nProcessing: {song_fn}")
 
-        # Analyse BPM / beats
+        # Analyze BPM / beats
         try:
             beats, subdiv_beats, bpm_shift_times, offset, bpm_str, song_length, bpm = \
                 set_bpm(song_in, bpm_method=bpm_method)

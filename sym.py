@@ -815,7 +815,7 @@ def main():
     parser.add_argument("--lr", type=float, default=3e-4)
     parser.add_argument("--batch_size", type=int, default=1)
     parser.add_argument("--save_dir", type=str, default="trained_models")
-    parser.add_argument("--model_name", type=str, default="sym_bigger")
+    parser.add_argument("--model_name", type=str, default="sym")
     parser.add_argument("--device", type=str, default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--d_model", type=int, default=256)
     parser.add_argument("--n_heads", type=int, default=8)
@@ -943,6 +943,7 @@ def main():
             f"Validation loss: {val_loss:.4f} | top-1 step-1: {val_acc*100:.2f}%  avg: {avg_val_acc*100:.2f}%\n"
             f"tok_drop_p: {model.tok_drop_p:.4f} / {model.tok_drop_p_max:.4f}"
         )
+        improve = False
 
         # Save best step-0 model
         if val_acc > best_val_acc_step0:
