@@ -122,7 +122,7 @@ class NewStepConvEncoder(nn.Module):
         )
 
         self.proj = nn.Linear(vq_dim, d_model)
-        self.layer_norm = nn.LayerNorm(vq_dim)
+        self.layer_norm = nn.RMSNorm(vq_dim)
 
     def forward(self, x: torch.Tensor):
         B, T, S, Freq, C = x.shape
@@ -187,7 +187,6 @@ class DDCStepConvEncoder(nn.Module):
     ):
         super().__init__()
 
-        # Modified CNN frontend based on your specific steps:
         # 1. (7,3) pass with no padding
         # 2. Max pooling with a (1,3) kernel and (1,3) stride
         # 3. (3,3) kernel with no padding
@@ -213,7 +212,6 @@ class DDCStepConvEncoder(nn.Module):
 
         self.do_vq = do_vq
         if self.do_vq:
-            # VQ now sees position-aware patches
             self.vq = ResidualVQ(
                 dim=vq_dim,
                 num_quantizers=4,

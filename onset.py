@@ -10,10 +10,6 @@ Architecture:
     onset_head:
       Per-beat multi-label logits over 48 within-beat grid positions.
 
-    density_head:
-      Per-beat categorical distribution over number of onsets:
-      {0, ..., density_max}.
-
 Training:
   Phase 1:
     Train frozen diagnostic networks on ground-truth charts to predict:
@@ -23,19 +19,12 @@ Training:
   Phase 2:
     Train OnsetModel with:
       - weighted BCE onset loss
-      - categorical + expected-value density loss
       - frozen diagnostic regularization
 
 Generation:
   Modes:
     threshold:
       sigmoid(onset_logits) > threshold
-
-    density_topk:
-      use density head to choose k_t per beat, then select top-k onset logits.
-
-    density_viterbi:
-      decode a smoothed density sequence with Viterbi, then select top-k onset logits.
 """
 
 import csv, os, argparse
@@ -368,7 +357,6 @@ class HybridDiagnosticNetwork(nn.Module):
         )
         
         # 2. Continuous Conditioning Projection Layer
-        # Replacing categorical lookup with a smooth monotonic mapping MLP
         self.cond_continuous_proj = nn.Sequential(
             nn.Linear(1, d_model // 2),
             nn.GELU(),
@@ -382,8 +370,7 @@ class HybridDiagnosticNetwork(nn.Module):
             batch_first=True, 
             bidirectional=True
         )
-        
-        # 3. Macro Global Relations Engine (Self-Attention)
+
         self.pos_emb    = LearnedPosEmb(2001, d_model) 
         self.sa_block   = EncoderBlock(d_model, n_heads, dropout)
         self.ln         = nn.LayerNorm(d_model)
@@ -437,10 +424,6 @@ class HybridDiagnosticNetwork(nn.Module):
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Onset encoder-decoder model
-# ──────────────────────────────────────────────────────────────────────────────
-
-# ──────────────────────────────────────────────────────────────────────────────
-# Refactored Hierarchical OnsetModel
 # ──────────────────────────────────────────────────────────────────────────────
 class OnsetModel(nn.Module):
     def __init__(self, cfg: OnsetConfig):

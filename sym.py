@@ -10,7 +10,6 @@ import argparse
 import math
 import shutil
 from typing import Optional
-from dataclasses import dataclass
 
 from sym_generators import get_inputs_and_gens_sym
 from sym_config import ModelConfig
