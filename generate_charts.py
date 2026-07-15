@@ -27,6 +27,13 @@ from onset import OnsetModel, OnsetConfig
 from sym import ITGPTSymModel as SymModel
 from sym_config import ModelConfig as SymConfig
 
+DIFFICULTY_INDEX_MAP = {
+            "Beginner": 0,
+            "Easy": 1,
+            "Medium": 2,
+            "Hard": 3,
+            "Challenge": 4
+        }
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Helpers
@@ -162,7 +169,12 @@ def generate_charts(
             target_bpm=bpm, 
             target_length_minutes=song_length
         )
-        fine_diffs = {d: diff_reg[i] for i, d in enumerate(diffs)}
+        fine_diffs = {}
+        for d in diffs:
+            if d in DIFFICULTY_INDEX_MAP:
+                idx = DIFFICULTY_INDEX_MAP[d]
+                fine_diffs[d] = diff_reg[idx]
+
 
         # Metadata parsing via TinyTag
         try:
@@ -410,7 +422,11 @@ def generate_charts_gui(
             target_bpm=bpm, 
             target_length_minutes=song_length
         )
-        fine_diffs = {d: diff_reg[i] for i, d in enumerate(diffs)}
+        fine_diffs = {}
+        for d in diffs:
+            if d in DIFFICULTY_INDEX_MAP:
+                idx = DIFFICULTY_INDEX_MAP[d]
+                fine_diffs[d] = diff_reg[idx]
 
         # Metadata parsing via TinyTag
         try:
@@ -598,6 +614,8 @@ if __name__ == "__main__":
     parser.add_argument("--frame_density",  type=int,   default=32)
     parser.add_argument("--max_bpm",         type=int,   default=200)
     parser.add_argument("--min_bpm",         type=int,   default=100)
+    parser.add_argument("--diffs", nargs="+", default=["Beginner", "Easy", "Medium", "Hard", "Challenge"])
+
     args = parser.parse_args()
 
     generate_charts(
@@ -614,4 +632,5 @@ if __name__ == "__main__":
         model_frame_density=args.frame_density,
         max_bpm=args.max_bpm,
         min_bpm=args.min_bpm,
+        diffs=args.diffs,
     )
