@@ -127,10 +127,14 @@ def main_page():
                     ui.number('Min BPM').bind_value(config, 'min_bpm')
 
         with ui.row().classes('w-full justify-center my-4'):
-            btn_run = ui.button('Generate Charts', on_click=start_generation).classes('px-8 py-2 text-lg')
+                btn_run = ui.button('Generate Charts', on_click=start_generation).classes('px-8 py-2 text-lg')
 
-        progress_label = ui.label('Waiting to start...').classes('text-sm text-zinc-400 mt-2').set_visibility(False)
-        progress_bar = ui.linear_progress(value=0.0, show_value=False).classes('w-full rounded').set_visibility(False)
+        # Change these lines to avoid chaining .set_visibility() during assignment:
+        progress_label = ui.label('Waiting to start...').classes('text-sm text-zinc-400 mt-2')
+        progress_label.visible = False
+
+        progress_bar = ui.linear_progress(value=0.0, show_value=False).classes('w-full rounded')
+        progress_bar.visible = False
 
         ui.label('Console Log').classes('text-lg font-bold mt-4')
         log_terminal = ui.log(max_lines=200).classes('w-full h-64 bg-zinc-900 font-mono text-xs text-green-400 p-2 rounded border border-zinc-700')

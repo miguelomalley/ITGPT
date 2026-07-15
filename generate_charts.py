@@ -353,7 +353,7 @@ def generate_charts_gui(
         device = torch.device("xpu")
     else:
         device = torch.device("cpu")
-    log(f"Using device: {device.upper()}")
+    log(f"Using device: {device}")
     chart_data = load_registry('chart_registry.pkl')
 
     # ── Load onset model ─────────────────────────────────────────────────────

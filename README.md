@@ -9,7 +9,7 @@ Automatic chart generation for DDR/ITG charts.
 If you use this code in your work, please provide a reference to:
 
 ```
-TBD
+
 
 ```
 ## Getting Started
@@ -37,6 +37,21 @@ To train your own onset model, place your charts in the raw/songs folder as your
 ```
 raw/songs/<your song folders>
 ```
+For example, to reproduce the dataset from the paper, download the following packs from one of the many sources (e.g, itgpacks.com)
+
+```
+Fraxtil's Arrow Arrangements
+Fraxtil's Beast Beats
+Fraxtil's Cute Charts
+Sweet Arrows and Hella Steps Vols 1-4
+Tsunamix III
+```
+
+and place them like
+```
+raw/songs/Fraxtil's Arrow Arrangements
+```
+
 Then run
 ```
 python smfiler.py
@@ -54,7 +69,3 @@ To generate charts, place your desired songs in the input_songs_for_generation f
 ```
 python generate_charts.py
 ```
-
-## License
-
-MIT License
