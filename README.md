@@ -4,6 +4,10 @@ Automatic chart generation for DDR/ITG charts.
 
 ![ITGPT Teaser Image](ITGPT_teaser.png)
 
+## HF Spaces
+
+Our model is available for use on HuggingFace spaces! Try it [here!](https://huggingface.co/spaces/miguelomalley/ITGPT)
+
 ## Paper
 
 If you use this code in your work, please provide a reference to:
