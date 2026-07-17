@@ -13,7 +13,15 @@ Our model is available for use on HuggingFace spaces! Try it [here!](https://hug
 If you use this code in your work, please provide a reference to:
 
 ```
-
+@misc{omalley2026itgpttransformerbasedarchitecture,
+      title={ITGPT: A Transformer Based Architecture for the Generation of Dance Dance Revolution and In the Groove Charts}, 
+      author={Miguel O'Malley},
+      year={2026},
+      eprint={2607.14148},
+      archivePrefix={arXiv},
+      primaryClass={cs.SD},
+      url={https://arxiv.org/abs/2607.14148}, 
+}
 
 ```
 ## Getting Started
